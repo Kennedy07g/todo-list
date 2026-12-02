@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,27 +6,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>To-Do List</title>
 <style>
+  :root{
+    --bg:#111827;
+    --card-bg:#253449;
+    --surface:#374151;
+    --text:#fff;
+    --text-muted:#9ca3af;
+    --text-dim:#6b7280;
+    --accent:#2dd4bf;
+    --accent-hover:#14b8a6;
+    --accent-text:#0f172a;
+    --clear:#5eead4;
+    --danger:#f87171;
+  }
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111827;color:#fff;font-family:system-ui,sans-serif;padding:16px}
-  .card{width:100%;max-width:400px;background:#1f2937;border-radius:20px;padding:24px}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;padding:16px}
+  .card{width:100%;max-width:400px;background:var(--card-bg);border-radius:20px;padding:24px}
   h1{margin:0 0 16px;text-align:center}
   form{display:flex;gap:8px}
-  input{flex:1;padding:12px;border:0;border-radius:10px;background:#374151;color:#fff;font-size:16px}
-  input:focus{outline:2px solid #6366f1}
-  button{cursor:pointer;border:0;border-radius:10px;color:#fff;font-size:14px}
-  form button{background:#6366f1;padding:0 18px;font-size:16px}
+  input{flex:1;padding:12px;border:0;border-radius:10px;background:var(--surface);color:var(--text);font-size:16px}
+  input:focus{outline:2px solid var(--accent)}
+  button{cursor:pointer;border:0;border-radius:10px;color:var(--text);font-size:14px}
+  form button{background:var(--accent);color:var(--accent-text);padding:0 18px;font-size:16px}
+  form button:hover{background:var(--accent-hover)}
   .filters{display:flex;justify-content:center;gap:6px;margin:16px 0}
-  .filters button{background:none;color:#9ca3af;padding:6px 12px}
-  .filters .active{background:#374151;color:#fff}
+  .filters button{background:none;color:var(--text-muted);padding:6px 12px}
+  .filters .active{background:var(--accent);color:var(--accent-text)}
   ul{list-style:none;padding:0;margin:0;max-height:320px;overflow-y:auto}
-  li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #374151}
+  li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--surface)}
   li span{flex:1;word-break:break-word}
-  li.done span{text-decoration:line-through;color:#6b7280}
-  li input[type=checkbox]{flex:none;width:18px;height:18px;accent-color:#6366f1}
-  .del{background:none;color:#f87171;font-size:18px;padding:0 6px}
-  .footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:#9ca3af;font-size:14px}
-  #clear{background:none;color:#9ca3af;text-decoration:underline}
-  .empty{text-align:center;color:#6b7280;padding:20px 0}
+  li.done span{text-decoration:line-through;color:var(--text-dim)}
+  li input[type=checkbox]{flex:none;width:18px;height:18px;accent-color:var(--accent)}
+  .del{background:none;color:var(--danger);font-size:18px;padding:0 6px}
+  .footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--text-muted);font-size:14px}
+  #clear{background:none;color:var(--clear);opacity:0.8;text-decoration:underline}
+  .empty{text-align:center;color:var(--text-dim);padding:20px 0}
 </style>
 </head>
 <body>
